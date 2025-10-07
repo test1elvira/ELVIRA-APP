@@ -19,6 +19,8 @@ export { Pagination } from "./Pagination";
 export { EditableCell } from "./EditableCell";
 export { EditableField } from "./EditableField";
 export { EmptyState } from "./EmptyState";
+export { TableToolbar } from "./TableToolbar";
+export { TableContent } from "./TableContent";
 
 // Form Components - Reusable form elements
 export { FormField } from "./FormField";

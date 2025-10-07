@@ -1,44 +1,81 @@
-import { useState } from 'react';
-import { UtensilsCrossed, Menu, ShoppingBag } from 'lucide-react';
-import { PageContainer, PageHeader, Tabs, type Tab } from '../../components/common';
+import { useState } from "react";
+import { UtensilsCrossed, Menu, ShoppingBag, Plus } from "lucide-react";
+import {
+  PageContainer,
+  PageHeader,
+  Tabs,
+  TableContent,
+  type Tab,
+} from "../../components/common";
+import { useTableState } from "../../hooks";
 
 export const HotelRestaurantPage = () => {
-  const [activeTab, setActiveTab] = useState('restaurants');
+  const [activeTab, setActiveTab] = useState("restaurants");
+  const restaurantsTableState = useTableState();
+  const menuTableState = useTableState();
+  const ordersTableState = useTableState();
 
   const restaurantsContent = (
-    <div className="mt-12 text-center">
-      <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-        <UtensilsCrossed size={32} className="text-gray-400" />
-      </div>
-      <h3 className="text-lg font-semibold text-gray-900 mb-2">Restaurants</h3>
-      <p className="text-gray-500">Manage hotel restaurants and dining venues.</p>
-    </div>
+    <TableContent
+      tableState={restaurantsTableState}
+      icon={UtensilsCrossed}
+      title="Restaurants"
+      description="Manage hotel restaurants and dining venues."
+      searchPlaceholder="Search restaurants..."
+      filterTitle="Filter Restaurants"
+      addButtonLabel="ADD RESTAURANT"
+      addButtonIcon={Plus}
+      onAddClick={() => console.log("Add restaurant")}
+    />
   );
 
   const menuListContent = (
-    <div className="mt-12 text-center">
-      <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-        <Menu size={32} className="text-gray-400" />
-      </div>
-      <h3 className="text-lg font-semibold text-gray-900 mb-2">Menu List</h3>
-      <p className="text-gray-500">Manage restaurant menus and food items.</p>
-    </div>
+    <TableContent
+      tableState={menuTableState}
+      icon={Menu}
+      title="Menu List"
+      description="Manage restaurant menus and food items."
+      searchPlaceholder="Search menu items..."
+      filterTitle="Filter Menu Items"
+      addButtonLabel="ADD MENU ITEM"
+      addButtonIcon={Plus}
+      onAddClick={() => console.log("Add menu item")}
+    />
   );
 
   const ordersContent = (
-    <div className="mt-12 text-center">
-      <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-        <ShoppingBag size={32} className="text-gray-400" />
-      </div>
-      <h3 className="text-lg font-semibold text-gray-900 mb-2">Orders</h3>
-      <p className="text-gray-500">Track restaurant orders and deliveries.</p>
-    </div>
+    <TableContent
+      tableState={ordersTableState}
+      icon={ShoppingBag}
+      title="Orders"
+      description="Track restaurant orders and deliveries."
+      searchPlaceholder="Search orders..."
+      filterTitle="Filter Orders"
+      addButtonLabel="ADD ORDER"
+      addButtonIcon={Plus}
+      onAddClick={() => console.log("Add order")}
+    />
   );
 
   const tabs: Tab[] = [
-    { id: 'restaurants', label: 'Restaurants', icon: UtensilsCrossed, content: restaurantsContent },
-    { id: 'menu-list', label: 'Menu List', icon: Menu, content: menuListContent },
-    { id: 'orders', label: 'Orders', icon: ShoppingBag, content: ordersContent },
+    {
+      id: "restaurants",
+      label: "Restaurants",
+      icon: UtensilsCrossed,
+      content: restaurantsContent,
+    },
+    {
+      id: "menu-list",
+      label: "Menu List",
+      icon: Menu,
+      content: menuListContent,
+    },
+    {
+      id: "orders",
+      label: "Orders",
+      icon: ShoppingBag,
+      content: ordersContent,
+    },
   ];
 
   return (

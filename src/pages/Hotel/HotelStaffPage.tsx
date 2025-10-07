@@ -4,64 +4,64 @@ import {
   PageContainer,
   PageHeader,
   Tabs,
+  TableContent,
   type Tab,
 } from "../../components/common";
-import { useRoleBasedAccess } from "../../hooks/useRoleBasedAccess";
+import { useRoleBasedAccess, useTableState } from "../../hooks";
 
 export const HotelStaffPage = () => {
   const [activeTab, setActiveTab] = useState("staff-management");
+  const tableState = useTableState();
   const { permissions } = useRoleBasedAccess();
 
   // Filter tabs based on user permissions
   const tabs: Tab[] = useMemo(() => {
     const staffManagementContent = (
-      <div className="mt-12 text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-          <Users size={32} className="text-gray-400" />
-        </div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">
-          Staff Management
-        </h3>
-        <p className="text-gray-500">
-          Manage your hotel staff members, roles, and departments.
-        </p>
-      </div>
+      <TableContent
+        tableState={tableState}
+        icon={Users}
+        title="Staff Management"
+        description="Manage your hotel staff members, roles, and departments."
+        searchPlaceholder="Search staff..."
+        filterTitle="Filter staff"
+        addButtonLabel="ADD STAFF"
+      />
     );
 
     const taskAssignmentContent = (
-      <div className="mt-12 text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-          <CheckSquare size={32} className="text-gray-400" />
-        </div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">
-          Task Management
-        </h3>
-        <p className="text-gray-500">
-          Assign and track management tasks for staff members.
-        </p>
-      </div>
+      <TableContent
+        tableState={tableState}
+        icon={CheckSquare}
+        title="Task Management"
+        description="Assign and track management tasks for staff members."
+        searchPlaceholder="Search tasks..."
+        filterTitle="Filter tasks"
+        addButtonLabel="ADD TASK"
+      />
     );
 
     const scheduleContent = (
-      <div className="mt-12 text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-          <Calendar size={32} className="text-gray-400" />
-        </div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">Schedule</h3>
-        <p className="text-gray-500">Manage staff schedules and shifts.</p>
-      </div>
+      <TableContent
+        tableState={tableState}
+        icon={Calendar}
+        title="Schedule"
+        description="Manage staff schedules and shifts."
+        searchPlaceholder="Search schedules..."
+        filterTitle="Filter schedules"
+        addButtonLabel="ADD SCHEDULE"
+      />
     );
 
     const absenceContent = (
-      <div className="mt-12 text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-          <UserX size={32} className="text-gray-400" />
-        </div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">Absence</h3>
-        <p className="text-gray-500">
-          Track staff absences and time off requests.
-        </p>
-      </div>
+      <TableContent
+        tableState={tableState}
+        icon={UserX}
+        title="Absence"
+        description="Track staff absences and time off requests."
+        searchPlaceholder="Search absences..."
+        filterTitle="Filter absences"
+        addButtonLabel="ADD ABSENCE"
+      />
     );
 
     const allTabs = [
@@ -105,7 +105,7 @@ export const HotelStaffPage = () => {
         }
       });
     }
-  }, [permissions]);
+  }, [permissions, tableState]);
 
   // Update active tab if current tab is not available for user role
   useEffect(() => {

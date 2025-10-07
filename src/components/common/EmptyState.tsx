@@ -1,33 +1,39 @@
-import { LucideIcon } from 'lucide-react';
-import { cn } from '../../utils';
+import React from "react";
+import { LucideIcon } from "lucide-react";
+import { cn } from "../../utils";
 
 interface EmptyStateProps {
-  message: string;
   icon?: LucideIcon;
-  action?: {
-    label: string;
-    onClick: () => void;
-  };
+  title: string;
+  description?: string;
   className?: string;
 }
 
-export const EmptyState = ({ message, icon: Icon, action, className }: EmptyStateProps) => {
+export const EmptyState: React.FC<EmptyStateProps> = ({
+  icon: Icon,
+  title,
+  description,
+  className = "",
+}) => {
   return (
-    <div className={cn('flex flex-col items-center justify-center py-12 px-4', className)}>
+    <div
+      className={cn(
+        "flex flex-col items-center justify-center text-center py-12 px-4",
+        className
+      )}
+    >
+      {/* Icon */}
       {Icon && (
-        <div className="mb-4 text-gray-400">
-          <Icon size={48} strokeWidth={1.5} />
+        <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
+          <Icon size={32} className="text-gray-400" />
         </div>
       )}
-      <p className="text-gray-500 text-center mb-4">{message}</p>
-      {action && (
-        <button
-          onClick={action.onClick}
-          className="px-4 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"
-        >
-          {action.label}
-        </button>
-      )}
+
+      {/* Title */}
+      <h3 className="text-lg font-semibold text-gray-900 mb-2">{title}</h3>
+
+      {/* Description */}
+      {description && <p className="text-gray-500 max-w-md">{description}</p>}
     </div>
   );
 };

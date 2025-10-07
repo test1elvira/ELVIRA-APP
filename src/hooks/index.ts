@@ -6,11 +6,11 @@ export { useSelection } from "./useSelection";
 export { useSorting } from "./useSorting";
 export { useEditableInput } from "./useEditableInput";
 export { usePagination } from "./usePagination";
-export { useAnnouncements } from "./useAnnouncements";
 export { useAuth } from "./useAuth";
 export { useStaffPersonalData } from "./useStaffPersonalData";
 export { useStaffRole } from "./useStaffRole";
 export { useRoleBasedAccess } from "./useRoleBasedAccess";
+export { useTableState } from "./useTableState";
 
 export type { UseSelectionReturn } from "./useSelection";
 export type { UseSortingReturn } from "./useSorting";
@@ -20,3 +20,4 @@ export type {
   AccessPermissions,
   UseRoleBasedAccessReturn,
 } from "./useRoleBasedAccess";
+export type { TableState } from "./useTableState";

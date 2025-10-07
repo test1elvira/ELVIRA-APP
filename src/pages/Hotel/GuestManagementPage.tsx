@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Plus, Grid3x3, List } from 'lucide-react';
+import { useState } from "react";
+import { Plus, Grid3x3, List, Users } from "lucide-react";
 import {
   PageContainer,
   PageHeader,
@@ -9,12 +9,13 @@ import {
   Button,
   ActionBar,
   ActionBarSection,
-} from '../../components/common';
+  EmptyState,
+} from "../../components/common";
 
 export const GuestManagementPage = () => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [filterActive, setFilterActive] = useState(false);
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
+  const [viewMode, setViewMode] = useState<"grid" | "list">("list");
 
   return (
     <PageContainer>
@@ -39,14 +40,14 @@ export const GuestManagementPage = () => {
             <ActionBarSection align="right">
               <IconButton
                 icon={Grid3x3}
-                variant={viewMode === 'grid' ? 'solid' : 'default'}
-                onClick={() => setViewMode('grid')}
+                variant={viewMode === "grid" ? "solid" : "default"}
+                onClick={() => setViewMode("grid")}
                 title="Grid view"
               />
               <IconButton
                 icon={List}
-                variant={viewMode === 'list' ? 'solid' : 'default'}
-                onClick={() => setViewMode('list')}
+                variant={viewMode === "list" ? "solid" : "default"}
+                onClick={() => setViewMode("list")}
                 title="List view"
               />
               <Button variant="dark" leftIcon={Plus}>
@@ -58,9 +59,11 @@ export const GuestManagementPage = () => {
       />
 
       <div className="mt-6">
-        <p className="text-gray-500 text-center py-8">
-          Guest list will be displayed here
-        </p>
+        <EmptyState
+          icon={Users}
+          title="Guest Management"
+          description="Manage your hotel guests and their information."
+        />
       </div>
     </PageContainer>
   );

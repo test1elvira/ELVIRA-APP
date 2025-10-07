@@ -1,33 +1,58 @@
-import { useState } from 'react';
-import { Wifi, ShoppingBag } from 'lucide-react';
-import { PageContainer, PageHeader, Tabs, type Tab } from '../../components/common';
+import { useState } from "react";
+import { Wifi, ShoppingBag, Plus } from "lucide-react";
+import {
+  PageContainer,
+  PageHeader,
+  Tabs,
+  TableContent,
+  type Tab,
+} from "../../components/common";
+import { useTableState } from "../../hooks";
 
 export const AmenitiesPage = () => {
-  const [activeTab, setActiveTab] = useState('amenity-list');
+  const [activeTab, setActiveTab] = useState("amenity-list");
+  const amenityTableState = useTableState();
+  const ordersTableState = useTableState();
 
   const amenityListContent = (
-    <div className="mt-12 text-center">
-      <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-        <Wifi size={32} className="text-gray-400" />
-      </div>
-      <h3 className="text-lg font-semibold text-gray-900 mb-2">Amenity List</h3>
-      <p className="text-gray-500">Manage hotel amenities and services.</p>
-    </div>
+    <TableContent
+      tableState={amenityTableState}
+      icon={Wifi}
+      title="Amenity List"
+      description="Manage hotel amenities and services."
+      searchPlaceholder="Search amenities..."
+      filterTitle="Filter Amenities"
+      addButtonLabel="ADD AMENITY"
+      addButtonIcon={Plus}
+      onAddClick={() => console.log("Add amenity")}
+    />
   );
 
   const ordersContent = (
-    <div className="mt-12 text-center">
-      <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-        <ShoppingBag size={32} className="text-gray-400" />
-      </div>
-      <h3 className="text-lg font-semibold text-gray-900 mb-2">Orders</h3>
-      <p className="text-gray-500">Track amenity orders and requests.</p>
-    </div>
+    <TableContent
+      tableState={ordersTableState}
+      icon={ShoppingBag}
+      title="Orders"
+      description="Track amenity orders and requests."
+      searchPlaceholder="Search orders..."
+      filterTitle="Filter Orders"
+      addButtonLabel="NEW ORDER"
+    />
   );
 
   const tabs: Tab[] = [
-    { id: 'amenity-list', label: 'Amenity List', icon: Wifi, content: amenityListContent },
-    { id: 'orders', label: 'Orders', icon: ShoppingBag, content: ordersContent },
+    {
+      id: "amenity-list",
+      label: "Amenity List",
+      icon: Wifi,
+      content: amenityListContent,
+    },
+    {
+      id: "orders",
+      label: "Orders",
+      icon: ShoppingBag,
+      content: ordersContent,
+    },
   ];
 
   return (
